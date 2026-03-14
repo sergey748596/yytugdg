@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>200 открыток к 8 марта</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffe9f4 0%, #fff6e5 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 30px 20px;
+        }
+
+        h1.page-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 40px;
+            font-weight: 400;
+            color: #7c5a6b;
+            text-shadow: 2px 2px 0 #fff5f5;
+            letter-spacing: 2px;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .card {
+            flex: 0 1 280px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 35px 35px 35px 35px;
+            box-shadow: 0 12px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 20px 15px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 20px 30px -8px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin: 10px 0 8px;
+            font-weight: 600;
+            background: linear-gradient(45deg, currentColor, #ffb6c1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .greeting {
+            font-size: 1.1rem;
+            color: #4a3a42;
+            margin: 10px 0;
+            font-style: italic;
+            padding: 8px;
+            border-radius: 25px 8px 25px 8px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .flowers {
+            margin: 12px 0 8px;
+            font-size: 2.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 8px;
+        }
+
+        .flowers span {
+            display: inline-block;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+            transition: transform 0.2s;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .flowers span:nth-child(2) { animation-delay: 0.2s; }
+        .flowers span:nth-child(3) { animation-delay: 0.4s; }
+        .flowers span:nth-child(4) { animation-delay: 0.6s; }
+        .flowers span:nth-child(5) { animation-delay: 0.8s; }
+        .flowers span:nth-child(6) { animation-delay: 1.0s; }
+
+        .flowers span:hover {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .message {
+            font-size: 0.95rem;
+            color: #5f4b57;
+            margin: 8px 0;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .signature {
+            margin-top: 12px;
+            font-size: 1rem;
+            color: #7e5a6f;
+            border-top: 2px dashed #e0b0c0;
+            padding-top: 10px;
+            font-family: 'Courier New', cursive;
+        }
+
+        .heart {
+            font-size: 1.8rem;
+            line-height: 1;
+            margin-bottom: 5px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 650px) {
+            .card {
+                flex: 0 1 100%;
+                max-width: 350px;
+            }
+            h1.page-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="page-title">🌸 200 открыток с 8 марта! 🌸</h1>
+    <div class="cards-container" id="cardsContainer"></div>
+
+    <script>
+        (function() {
+            // ------ НАБОРЫ ДЛЯ ГЕНЕРАЦИИ (можно расширять) ------
+            const heartSymbols = ['❤️', '💜', '💛', '🧡', '💚', '💙', '🤍', '💖', '💝', '💗', '💓', '💞', '🩷', '🧡'];
+
+            const titles = [
+                'Мамочке', 'Бабушке', 'Сестрёнке', 'Подруге', 'Коллеге', 'Учителю', 'Тёте', 'Дочке', 'Жене',
+                'Любимой', 'Соседке', 'Врачу', 'Продавщице', 'Племяннице', 'Крёстной', 'Внучке', 'Невесте',
+                'Сватье', 'Золовке', 'Родственнице', 'Однокурснице', 'Тренеру', 'Парикмахеру', 'Воспитателю',
+                'Библиотекарю', 'Почтальонке', 'Поварихе', 'Художнице', 'Музыканту', 'Поэтессе', 'Блогерке',
+                'Флористке', 'Дизайнеру', 'Секретарю', 'Бухгалтеру', 'Менеджеру', 'Директору', 'Актрисе',
+                'Спортсменке', 'Путешественнице', 'Мастерице', 'Рукодельнице', 'Садовнице', 'Автоледи'
+            ];
+
+            const greetings = [
+                'С 8 марта!', 'С праздником весны!', 'С женским днём!', 'Будь счастлива!',
+                'Сияй ярко!', 'Оставайся прекрасной!', 'Цвети и радуй!', 'Море улыбок!',
+                'Тепла и света!', 'Любви и радости!', 'Вдохновения!', 'Нежности!',
+                'Весеннего настроения!', 'Пусть сбудутся мечты!', 'Будь любима!',
+                'Солнечного дня!', 'Красоты и грации!', 'Улыбайся чаще!', 'Ты лучше всех!'
+            ];
+
+            // Большой пул цветочных эмодзи
+            const flowerEmojis = ['🌷', '🌹', '🌸', '🌼', '🌺', '🌻', '🌿', '🍃', '💐', '🌾', '🌱', '☘️', '🍀', '🌸', '🌼', '🏵️', '💮', '🪷', '🌞', '⭐', '✨', '🕊️', '🦋', '🐞', '🌈'];
+
+            const messages = [
+                'Пусть каждый день дарит тепло и улыбки.', 'Здоровья, счастья и любви!',
+                'Оставайся такой же яркой и неповторимой.', 'Пусть сбудутся самые заветные желания.',
+                'Мира, добра и весеннего настроения.', 'Будь всегда такой же прекрасной.',
+                'Спасибо, что ты есть!', 'Ты — наше вдохновение.', 'Любви, цветов и комплиментов!',
+                'Пусть жизнь играет яркими красками.', 'Сияй и радуй мир!', 'Нежности, как лепестки роз.',
+                'Пусть каждый день будет праздником.', 'Удачи во всех начинаниях!', 'Тепла твоему сердцу.',
+                'Пусть дома будет уют и радость.', 'Солнечного света в душе.', 'Улыбок, смеха и добра!'
+            ];
+
+            const signatures = [
+                'С любовью', 'Твои близкие', 'С восхищением', 'Твой защитник',
+                'Коллектив', 'Друзья', 'Семья', 'Тайный поклонник', 'Ребята с работы',
+                'Одноклассники', 'Соседи', 'Команда', 'Почитатели', 'Твои подруги',
+                'Муж и дети', 'Внуки', 'Племянники', 'Коллеги', 'Студенты'
+            ];
+
+            // Функция случайного элемента массива
+            function randomFrom(arr) {
+                return arr[Math.floor(Math.random() * arr.length)];
+            }
+
+            // Генерация случайного пастельного цвета в HSL
+            function randomPastelColor(saturation = 30, lightness = 85) {
+                const h = Math.floor(Math.random() * 360);
+                return `hsl(${h}, ${saturation}%, ${lightness}%)`;
+            }
+
+            // Создаём 200 открыток
+            const container = document.getElementById('cardsContainer');
+
+            for (let i = 0; i < 200; i++) {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                // Генерируем индивидуальные цвета
+                const bgHue = Math.floor(Math.random() * 360);
+                const bgColor = `hsl(${bgHue}, 30%, 92%)`;           // очень светлый
+                const borderColor = `hsl(${bgHue}, 50%, 80%)`;       // чуть ярче
+                const heartColor = `hsl(${bgHue}, 70%, 60%)`;        // насыщенный для сердца
+
+                card.style.backgroundColor = bgColor;
+                card.style.borderColor = borderColor;
+
+                // Сердечко
+                const heartDiv = document.createElement('div');
+                heartDiv.className = 'heart';
+                heartDiv.style.color = heartColor;
+                heartDiv.textContent = randomFrom(heartSymbols);
+                card.appendChild(heartDiv);
+
+                // Заголовок
+                const title = document.createElement('h1');
+                title.textContent = randomFrom(titles);
+                card.appendChild(title);
+
+                // Приветствие
+                const greeting = document.createElement('div');
+                greeting.className = 'greeting';
+                greeting.textContent = randomFrom(greetings);
+                card.appendChild(greeting);
+
+                // Букет цветов (от 3 до 6 случайных эмодзи)
+                const flowersDiv = document.createElement('div');
+                flowersDiv.className = 'flowers';
+                const flowerCount = 3 + Math.floor(Math.random() * 4); // 3-6
+                for (let j = 0; j < flowerCount; j++) {
+                    const span = document.createElement('span');
+                    span.textContent = randomFrom(flowerEmojis);
+                    flowersDiv.appendChild(span);
+                }
+                card.appendChild(flowersDiv);
+
+                // Пожелание
+                const message = document.createElement('p');
+                message.className = 'message';
+                message.textContent = randomFrom(messages);
+                card.appendChild(message);
+
+                // Подпись
+                const signature = document.createElement('div');
+                signature.className = 'signature';
+                signature.textContent = '✨ ' + randomFrom(signatures) + ' ✨';
+                card.appendChild(signature);
+
+                container.appendChild(card);
+            }
+        })();
+    </script>
+</body>
+</html>
